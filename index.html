@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Our Money</title>
+<meta name="theme-color" content="#f4f6f8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Our Money">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  html,body{margin:0;height:100%;background:#f4f6f8;overflow:hidden}
+  iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}
+  #wait{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font:600 16px system-ui,-apple-system,sans-serif;color:#64748b;transition:opacity .3s}
+  #wait.gone{opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="wait">Opening Our Money…</div>
+<iframe id="app" title="Our Money" allow="clipboard-write"
+  src="https://script.google.com/macros/s/AKfycbxUULkjyDBktw7_PVr_4Jhj43CNE0nQJO_B9xxfUBpwIDtHrNRVWsDn-H09rLZrXnRY/exec"></iframe>
+<script>
+  document.getElementById('app').addEventListener('load', function(){ document.getElementById('wait').className = 'gone'; });
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
