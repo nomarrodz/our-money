@@ -1,6 +1,6 @@
 // Keeps the small wrapper page on the phone so the app opens fast.
 // The budget itself always loads live from Google, nothing from it is stored here.
-var CACHE = 'our-money-v1';
+var CACHE = 'our-money-v2';
 var FILES = ['./', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }));
